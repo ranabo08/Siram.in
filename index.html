@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>siram.in</title>
+    <link rel="icon" type="image/x-icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <div class="background"></div>
+        <ul class="sidebar">
+                            <li onclick=hideSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="26px" width="26px" fill="#e3e3e3"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></a></li>
+                            <li><a href="#heropage">Beranda</a> </li>
+                            <li><a href="#masalah">Isu</a> </li>
+                            <li><a href="#Alurkerja">Cara Kerja</a> </li>
+                            <li><a href="#simulasi">Simulasi</a> </li>
+                            <li><a href="#manfaat">Manfaat</a> </li>
+                            <li><a href="#workshop">Bergabung</a> </li>
+                            <button id="theme-switch">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M8.46,15.54Q7,14.08 7,12Q7,9.92 8.46,8.46T12,7t3.54,1.46T17,12t-1.46,3.54T12,17q-2.07,0-3.54-1.46ZM5,13H1V11H5v2Zm18,0H19V11h4v2ZM11,5V1h2V5H11Zm0,18V19h2v4H11ZM6.4,7.75L3.88,5.32L5.3,3.85l2.4,2.5L6.4,7.75Zm12.3,12.4l-2.42-2.52l1.32-1.38l2.52,2.43L18.7,20.15ZM16.25,6.4l2.43-2.52L20.15,5.3l-2.5,2.4l-1.4-1.3ZM3.85,18.7l2.53-2.43L7.75,17.6L5.33,20.13L3.85,18.7Z"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,21q-3.75,0-6.38-2.63T3,12T5.63,5.63T12,3q0.35,0 0.69,0.02q0.34,0.02 0.66,0.07q-1.03,0.73-1.64,1.89T11.1,7.5q0,2.25 1.57,3.82T16.5,12.9q1.38,0 2.53-0.61t1.88-1.64q0.05,0.33 0.07,0.66T21,12q0,3.75-2.63,6.38T12,21Z"/></svg>
+                            </button>
+                        </ul>
+        <div class="banner"> 
+
+            <div class="navbar">
+
+                <ul>
+                    <div class="navbar-left">
+                        <li>
+                            <img src="LOGOSIRAM.png" alt="logo">
+                            <a href="#heropage">siram.in</a> 
+                        </li>
+                    </div>
+                    <div class="navbar-right">
+                        
+                        <li class="hp"><a href="#heropage">Beranda</a> </li>
+                        <li class="hideOnMobile"><a href="#masalah">Isu</a> </li>
+                        <li class="hideOnMobile"><a href="#Alurkerja">Cara Kerja</a> </li>
+                        <li class="hideOnMobile"><a href="#simulasi">Simulasi</a> </li>
+                        <li class="hideOnMobile"><a href="#manfaat">Manfaat</a> </li>
+                        <li class="hideOnMobile"><a href="#workshop">Bergabung</a> </li>
+                        <button id="theme-switch" class="hideOnMobile">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M8.46,15.54Q7,14.08 7,12Q7,9.92 8.46,8.46T12,7t3.54,1.46T17,12t-1.46,3.54T12,17q-2.07,0-3.54-1.46ZM5,13H1V11H5v2Zm18,0H19V11h4v2ZM11,5V1h2V5H11Zm0,18V19h2v4H11ZM6.4,7.75L3.88,5.32L5.3,3.85l2.4,2.5L6.4,7.75Zm12.3,12.4l-2.42-2.52l1.32-1.38l2.52,2.43L18.7,20.15ZM16.25,6.4l2.43-2.52L20.15,5.3l-2.5,2.4l-1.4-1.3ZM3.85,18.7l2.53-2.43L7.75,17.6L5.33,20.13L3.85,18.7Z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,21q-3.75,0-6.38-2.63T3,12T5.63,5.63T12,3q0.35,0 0.69,0.02q0.34,0.02 0.66,0.07q-1.03,0.73-1.64,1.89T11.1,7.5q0,2.25 1.57,3.82T16.5,12.9q1.38,0 2.53-0.61t1.88-1.64q0.05,0.33 0.07,0.66T21,12q0,3.75-2.63,6.38T12,21Z"/></svg>
+                        </button>
+                        
+                    </div>   
+                    <li onclick=showSidebar() class="show"><a href="#"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" height="26px" width="26px" fill="#e3e3e3"><path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z"/></svg></a></li>
+                </ul>
+
+            </div>
+
+        </div>
+<!-- heropage------------------------------------------------------------------- -->
+    <section id="heropage">    
+        <div class="content">
+            <h1 class="anim">Your Garden,<br>Smarter Than Ever</br></h1>
+            <p class="anim">"Hadirkan sistem IoT rumah tangga yang mengatur kadar air dan<br> nutrisi tiap zona secara otomatis."</p>
+            <div class="b1">
+            <a href="#masalah" class="btn-anim"><button type="button"><span></span>Mulai Eksplorasi  ↗ </button></a>
+            </div>
+            <div class="b2">
+                <a href="#workshop" class="btn-anim"><button type="button"><span></span>Daftar Workshop  ↗ </button></a>
+            </div>
+        </div>
+        </div>
+        <div class="gmbrmain"> 
+            <img src="page1_image.png" alt="alat" class="pic-anim">
+            <div class="bar">
+                
+            </div>
+        </div>
+    </section>
+        <!-- masalah------------------------------------------------------------------- -->
+
+        <Section id="masalah">
+            <p class="hmasalah">Kenapa Butuh Perubahan?</p>
+            <p class="h2masalah">Pilih isu di bawah ini untuk melihat fakta lapangan dan kutipan riset ilmiah yang mendasari sistem ini.</p>
+            <button type="button" class="btn1_masalah" id="btn1_masalah"><span></span>Distribusi air kurang efektif</button></a>
+            <button type="button" class="btn2_masalah" id="btn2_masalah"><span></span>Distribusi nutrisi kurang efektif </button></a>
+            <div class="inti-masalah">
+                <p class="pmasalah" id="content-masalah">Praktik penyiraman konvensional sering kali menyuplai air hingga 40 persen <br> melebihi kebutuhan tanaman, sementara tanah yang padat  menurunkan daya <br> serap air hingga 70-99 persen dan memicu busuk akar hingga gagal panen.</p>
+                <a class="sumber-masalah" id="sumber-masalah" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11830675/">Sumber : Effect of urban soil compaction on infiltration rate by: J.H. Gregory, M.D. Dukes,<br> P.H. Jones, and G.L. Miller</a>
+            </div>
+        </Section>
+
+        <section id="Kendala">
+        <p class="h1-kendala">Kendala Kebun Rumah Tangga Dan Solusinya</p>
+        <div class="kartu1"> 
+            <div class="kartu1-container">
+                <div class="kartunya1">
+                    <div class="front1">
+                        <h3 class="h3-front1">Overwatering</h3>
+                        <p class="p-front1">Media tanam terlalu jenuh air sehingga akar kekurangan oksigen dan memicu pembusukan</p>
+                    </div>
+                    <div class="back1">
+                        <h3 class="h3-back1">Sensor Kelembaban Akar</h3>
+                        <p class="p-back1">Sensor ditanam langsung di kedalaman akar, air hanya mengalir saat kelembapan turun di bawah batas ideal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="kartu2"> 
+            <div class="kartu2-container">
+                <div class="kartunya2">
+                    <div class="front2">
+                        <h3 class="h3-front2">Distribusi Nutrisi tidak tepat</h3>
+                        <p class="p-front2">Tiap jenis tanaman memiliki kebutuhan gizi yang berbeda, sehingga pemupukan seragam membuat sebagian tanaman kekurangan nutrisi sementara yang lain kelebihan</p>
+                    </div>
+                    <div class="back2">
+                        <h3 class="h3-back2">Pompa Nutrisi Multizona</h3>
+                        <p class="p-back2">Pompa dosing menyuntikkan nutrisi AB Mix dalam hitungan mililiter sesuai profil masing-masing zona tanaman.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="kartu3"> 
+            <div class="kartu3-container">
+                <div class="kartunya3">
+                    <div class="front3">
+                        <h3 class="h3-front3">Terikat Jadwal dan Sibuk Bekerja </h3>
+                        <p class="p-front3">Keterbatasan waktu akibat rutinitas harian yang membuat jadwal perawatan tanaman sering terlewat</p>
+                    </div>
+                    <div class="back3">
+                        <h3 class="h3-back3">Otomatisasi Mandiri 24/7</h3>
+                        <p class="p-back3">Sistem bekerja secara otomatis untuk menjaga kebun tetap terawat dan dapat dipantau dari mana saja.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Alur kerja 4 langkah --------------------------------------------------------------------->
+
+<section id="Alurkerja">
+
+    <p class="h1-alurkerja">Alur Kerja 4 Langkah</p>
+
+    <div class="alur1">
+        <div class="alur1-container" data-step="1">
+            <div class="alurnya1">
+                <div class="frntalur1">
+                    <h3 class="h3-frntalur1">Plant Profile</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alur2">
+        <div class="alur2-container" data-step="2">
+            <div class="alurnya2">
+                <div class="frntalur2">
+                    <h3 class="h3-frntalur2">Monitoring & Data Processing</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alur3">
+        <div class="alur3-container" data-step="3">
+            <div class="alurnya3">
+                <div class="frntalur3">
+                    <h3 class="h3-frntalur3">Automated Distribution</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alur4">
+        <div class="alur4-container" data-step="4">
+            <div class="alurnya4">
+                <div class="frntalur4">
+                    <h3 class="h3-frntalur4">Tracking</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="intialur">
+        <div id="contentalur">
+            <p>Pilih salah satu alur di atas untuk dapat melihat penjelasannya.</p>
+        </div>
+    </div>
+
+</section>
+<!-- simulasi------------------------------------------------------------------- -->
+<section id="simulasi">
+    <div class="isisimulasi">
+        <p class="h1simulasi">Simulasi Langsung</p>
+        <p class="psimulasi">Merakit alat Smart Farming
+        bersama Ms. Potts!</p>
+
+        <a href="simulasi/sim.html" class="btn-simulasi">
+            Menuju Simulasi
+        </a>
+    </div>
+
+    <div class="gambar-simulasi">
+        <img src="mspottsnobg.png" alt="Ms. Potts">
+    </div>
+</section>
+
+<section id="manfaat">
+    <p class="h1manfaat">Apa Manfaatnya?</p>
+    <div class="manfaat1">
+        <div class="manfaat1-container">
+            <div class="manfaatnya1">
+                <h3 class="h3mnft1">HEMAT SUMBER DAYA</h3>
+                <p class="pmnft1">Distribusi berbasis sensor mencegah air maupun pupuk terbuang percuma </p>
+            </div>
+        </div>
+    </div>
+    <div class="manfaat2">
+        <div class="manfaat2-container">
+            <div class="manfaatnya2">
+                <h3 class="h3mnft2">MANDIRI</h3>
+                <p class="pmnft2">Ketahanan pangan tanpa terpengaruh fluktuasi harga pasar </p>
+            </div>
+        </div>
+    </div>
+    <div class="manfaat3">
+        <div class="manfaat3-container">
+            <div class="manfaatnya3">
+                <h3 class="h3mnft3">24/7 BEBAS BEPERGIAN</h3>
+                <p class="pmnft3">Tinggalkan rumah untuk bekerja atau liburan tanpa cemas tanaman mati kekeringan </p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="workshop">
+    <p class="h1w">Siap Punya Kebun yang Lebih Pintar?</p>
+    <p class="pw">Yuk kenali lebih dekat bagaimana menggunakan dan merakit<br> sistem ini melalui workshop kami!<br>🗒:23 January 2027<br>⏱︎:14.00wib<br>🖈:SMA Santa Theresia </p>
+    <a href="#" class="btn-anim"><button type="button", class="buttonw"><span></span>Daftar Workshop  ↗ </button></a>
+    <img src="poster.jpeg" alt="poster" class="poster">
+</section>
+</body>
+
+
+<footer class="footer">
+    <div class="footer-link">
+        <div class="footer-logo">
+            <img src="LOGOSIRAM.png" alt="Logo siram.in" class="fimage">
+            <h2>siram.in</h2>
+        </div>
+        <div class="footer-menu">
+            <h3>Menu</h3>
+            <a href="#beranda">Beranda</a>
+            <a href="#masalah">Isu</a>
+            <a href="#Alurkerja">Cara Kerja</a>
+            <a href="#simulasi">Simulasi</a>
+            <a href="#manfaat">Manfaat</a>
+            <a href="#workshop">Bergabung</a>
+        </div>
+
+        <div class="footer-acara">
+            <h3>Acara</h3>
+            <a href="#workshop">Workshop</a>
+        </div>
+
+        <div class="footer-kontak">
+            <h3>Kontak</h3>
+            <p>SMA Santa Theresia</p>
+            <p>Jakarta Pusat, Indonesia</p>
+            <p>Telepon: +62 87826938400</p>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        <p>© 2026 siram.in. All Rights Reserved.</p>
+    </div>
+</footer>
+<script type="text/javascript" src="script.js" defer></script>
+</html>

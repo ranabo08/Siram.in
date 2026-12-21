@@ -1,0 +1,2600 @@
+
+@font-face {
+    font-family: 'Idiqlat';
+    src: url(font/DM_Sans\,Idiqlat.zip);
+    
+}
+:root {
+    --manfaat-color:#07DA6D;
+    --p-color: #95BDD7;
+    --body-color:  rgb(31, 41, 72);
+    --navbar-color: rgb(0, 0, 0);
+    --sidebar-color:rgba(0, 0, 0, 0.4);
+    --navbar-text-color: rgb(250, 248, 242);
+    --navbar-left-li-color: #C0FFE9;
+    --hmasalah-color: rgb(250, 248, 242);
+    --h2masalah-color: rgb(250, 248, 242);
+    --pmasalah-color: rgb(255, 255, 255);
+    --pmasalahbox-color: rgb(48, 57, 96);
+    --gmbrmain-color: rgb(216, 255, 185);
+    --inti-masalah-color: rgb(25, 31, 46);
+    --sumber-masalah-color: rgb(250, 248, 242);
+    --h3-front1-color: rgb(250, 248, 242);
+    --p-front1-color: rgb(250, 248, 242);
+    --h3-back1-color: #07DA6D;
+    --p-back1-color: rgb(25, 31, 46);
+    --box-color:rgb(25, 31, 46);
+    --textlight-color:white; 
+    --scroll-color:rgb(30, 214, 189);
+    --scroll-color-hover:rgb(17, 96, 116);
+    --h1-color:white;
+}
+
+.light-mode{
+    --manfaat-color:rgb(5, 9, 84);
+    --p-color: #4e91bd;
+    --body-color:rgb(212, 212, 212);
+    --navbar-color: rgb(247, 244, 186);
+    --sidebar-color: rgba(247, 244, 186,0.4);
+    --navbar-text-color: rgb(0, 0, 0);
+    --navbar-left-li-color: #3db1db;
+    --hmasalah-color: #03aed4;
+    --h2masalah-color: #0480d3;
+    --pmasalah-color: #294B5A;
+    --pmasalahbox-color: rgb(255, 255, 255);
+    --gmbrmain-color: #FFF9D2;
+    --inti-masalah-color: #78A4CB;
+    --sumber-masalah-color:#263746;
+    --box-color:#E5F0E5;
+    --textlight-color:rgb(5, 9, 84);
+    --h3-front1-color:rgb(5, 9, 84);
+    --p-front1-color: #78A4CB;
+    --scroll-color:rgb(30, 186, 214 );
+    --scroll-color-hover:rgb(17, 105, 121 );
+    --h1-color:#4e91bd;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--body-color);
+    margin: 0;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    
+
+
+}
+::-webkit-scrollbar {
+  width: 0.8rem;
+  
+}
+
+
+::-webkit-scrollbar-track {
+  background: var(--body-color);
+    border-left: 1px solid #ffffff;
+}
+
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-color);
+    border-radius: 0.5rem;
+  border-left: 1px solid var(--scroll-color);
+  
+    
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-color-hover);
+
+}
+.background{
+    background-image:url(heropage1.jpg);
+    background-position: 0 0;
+    background-size: 100% 40rem;
+    background-repeat: no-repeat;
+    animation: change 10s infinite ease-in-out;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    position: absolute;
+    opacity: 0.2;
+}
+@keyframes change{
+    0%
+    {
+        background-image: url(heropage1.jpg);
+    }
+    50%{
+       background-image: url(heropage2mungkin.jpg);  
+    }
+    100%
+    {
+        background-image: url(heropage1.jpg);
+    }
+}
+#theme-switch {
+    display: flex;
+    margin-left: 1rem;
+    margin-top: 0.0625rem;
+    cursor:pointer;
+    margin-right: 1rem;
+    padding:0.125rem;
+    border-radius: 0.375rem;
+    background-color: transparent;
+}
+#theme-switch svg {
+    font-size: 1.5rem;
+    color:  var(--navbar-text-color);
+}
+
+#theme-switch:hover {
+    background-color: #C0FFE9;
+    transition: 0.5s;
+}
+
+#theme-switch svg:hover {
+    background-color: #000000;
+    transition: 0.5s;
+}
+
+
+#theme-switch svg:last-child {
+    display: none;
+}
+
+.light-mode #theme-switch svg:first-child {
+    display: none;
+}
+
+.light-mode #theme-switch svg:last-child {
+    display: block;
+}
+
+
+
+
+.navbar{
+    background-color: var(--navbar-color); 
+    align-items:center;
+    overflow: hidden;
+    position: fixed;
+    justify-content: center;
+    height: 4rem;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+
+}
+.navbar-right  {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    float: right;
+    top:50%;
+
+}
+
+.sidebar{
+    position: fixed;
+    top:0;
+    right: 0;
+    height: 100vh;
+    width: 250px;
+    z-index: 999;
+    background-color: var(--sidebar-color);
+    backdrop-filter: blur(10px);
+    box-shadow: -10px 0 10px rgba(0,0,0,0.1) ;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top:1rem ;
+    gap: 2rem;
+}
+.sidebar li{
+    list-style: none;
+
+    
+    margin-left: 0;
+}
+.sidebar li a{
+    text-decoration: none;
+    color: var(--navbar-text-color);
+    font-family: 'Instrument Sherif';
+    font-size: 1.3rem;
+    padding: 0.3rem 1rem;
+    animation: slideLeft 1s ease forwards;
+    animation-delay: 0.2s;
+}
+.show{
+    display: inline-flex;
+    float: right;
+    display: none;
+}
+.navbar-right  li{
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    float: left;
+    top:50%;
+    margin-left: 2rem;
+
+    
+}
+.navbar-right  li a{
+    text-decoration: none;
+    color: var(--navbar-text-color);
+    font-family: 'Instrument Sherif';
+    font-size: 1.3rem;
+    padding: 0.3rem 1rem;
+    animation: slideLeft 1s ease forwards;
+    animation-delay: 0.2s;
+}
+.navbar ul li::after{
+    content:'';
+    height: 0.1rem;
+    width: 0;
+    background: #0088ff;
+    position: absolute;
+    left: 0;
+    bottom: -0.2rem;
+    transition: 0.5s;
+}
+.navbar ul li:hover::after{
+    width: 100%;
+}
+.navbar-left{
+    float: left;
+    
+}
+.navbar-left li{
+    color: var(--navbar-color);
+}
+.navbar-left li a{
+    color: var(--navbar-left-li-color);
+    font-family:"DM sans",sans-serif;
+    font-size: 1.6rem;
+    text-decoration: none;
+    position: absolute;
+    left: 5rem
+}
+.navbar-left li img{
+    height: auto;
+    width: 3%;
+    position: absolute;
+    left: 2rem;
+    object-fit: cover;
+}
+h1{
+    color: var(--h1-color);
+    font-size: 4.7rem;
+    position: absolute;
+    left: 3rem;
+    top: 4rem;
+    
+}
+
+.content p{
+    color: var(--p-color);
+    position: absolute;
+    left: 3rem;
+    top: 19rem;
+    font-size: 1.1875rem;
+    animation-delay: 0.2s;
+}
+.b1 button{
+    color:#FAF8F2;
+    background-color: #0083C5;
+    border-radius: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 26rem;
+    left: 3rem;
+    border: 0.2rem solid #0083C5;
+    cursor: pointer;
+}
+
+.b1 button:hover{
+    color:#000000;
+    background-color: #ffffff;
+    padding: 1.1rem 2.1rem;
+    top: 25.7rem;
+    left: 2.7rem;
+    border: 0.2rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.b2 button{
+    color:#FAF8F2;
+    background-color: #0083C5;
+    border-radius: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 26rem;
+    left: 16rem;
+    border: 0.2rem solid #0083C5;
+    cursor: pointer;
+}
+
+.b2 button:hover{
+    color:#000000;
+    background-color: #ffffff;
+    padding: 1.1rem 2.1rem;
+    top: 25.7rem;
+    left: 15.7rem;
+    border: 0.2rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.gmbrmain{
+    width: 28.125rem;
+    height: 28.125rem;
+    border: 0.125rem solid black;
+    padding: 0.625rem;
+    position: absolute;
+    right: 5rem;
+    top: 55%;
+    transform: translateY(-50%);
+    align-content: center;
+    background-color: var(--gmbrmain-color);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.bar{
+    width: 0.3rem;
+    height: 100%;
+    background-color: #04ffff;
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0rem;
+    
+    animation: bar-anim 5s infinite ease-in-out; 
+}   
+@keyframes bar-anim{
+    0%{
+      left: 0rem;
+      
+    }
+    1%{
+        left: -0rem;
+        box-shadow:
+        -10rem 2rem 0.4rem 10rem rgb(0, 41, 155);
+    }
+    20%{
+        box-shadow:
+        -10rem 2rem 0.4rem 10rem rgb(0, 41, 155);
+    }
+    34%{
+        box-shadow: none;
+    }
+    35%{
+        left: 29.01rem;
+        
+    }
+    50%{
+        left: 29.01rem;
+        box-shadow:
+        10rem 2rem 0.4rem 10rem rgb(0, 41, 155);
+    }
+    70%{
+         box-shadow:
+        10rem 2rem 0.4rem 10rem rgb(0, 41, 155);
+    }
+    85%{
+        left: 0;
+        box-shadow:none;
+    }
+    100%{
+        left: 0;
+    }
+}
+.gmbrmain img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: gambar-anim 5s infinite ease-in-out;
+}
+@keyframes gambar-anim{
+    0%{
+        content: url("page1_image.png");
+        opacity: 1;
+    }
+    10%{
+        content: url("page1_image.png");
+        opacity: 0;
+    }
+    11%{
+        content: url("page2_image.png");
+        opacity: 0;
+    }
+    20%{
+        content: url("page2_image.png");
+        opacity: 1;
+    }
+    50%{
+        content: url("page2_image.png");
+        opacity: 1;
+    }
+    60%{
+        content: url("page2_image.png");
+        opacity: 0;
+    }
+    61%{
+        content: url("page1_image.png");
+        opacity: 0;
+    }
+    70%{
+        content: url("page1_image.png");
+        opacity: 1;
+    }
+    100%{
+        content: url("page1_image.png");
+        opacity: 1;
+    }
+}
+.anim{
+   
+    animation: movedown 0.5s linear forwards;
+    animation-delay: 0.2s;
+}
+
+
+.b1{
+ 
+    animation: movedown 0.5s linear forwards;
+    animation-delay: 0.4s;
+}
+.b2{
+   
+    animation: movedown 0.5s linear forwards;
+    animation-delay: 0.4s;
+}
+
+
+.pic-anim{
+
+    animation: movedown 0.5s linear forwards;
+}
+.navbar{
+ 
+    animation: movedown 0.5s linear forwards;
+}
+
+@keyframes movedown{
+    from{
+        opacity: 0;
+        transform: translateY(-3.125rem);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+/* page masalah */
+
+#masalah{
+    position: absolute;
+    top: 40rem;
+    align-self: center;
+    color: antiquewhite;
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.hmasalah{
+    font-size: 3.0625rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+.h2masalah{
+    font-size: 0.9rem;
+    text-align: center;
+    font-family: sans-serif;
+    font-weight: normal;
+    margin-top: -2rem;
+    color: var(--h2masalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.btn1_masalah{
+    color:#0E5B8E;
+    background-color: #D3FCFF;
+    border-radius: 0.5rem;
+    padding: 0.8rem 2rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 13rem;
+    left: 25rem;
+    border: 0.1rem solid #000000;
+    cursor: pointer;
+    animation: downright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.btn1_masalah:hover{
+    color:#D3FCFF;
+    background-color: #0E5B8E;
+    padding: 0.9rem 2.1rem;
+    top: 12.8rem;
+    left: 24.8rem;
+    border: 0.1rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+
+}
+.btn2_masalah{
+    color:#0E5B8E;
+    background-color: #D3FCFF;
+    border-radius: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 13rem;
+    left: 43rem;
+    border: 0.1rem solid #000000;
+    cursor: pointer;
+    animation: downleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.btn2_masalah:hover{
+    color:#D3FCFF;
+    background-color: #0E5B8E;
+    padding: 0.9rem 2.1rem;
+    top: 12.8rem;
+    left: 42.8rem;
+    border: 0.1rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.inti-masalah{
+    font-size: 1.125rem;
+    text-align: left;
+    font-family: sans-serif;
+    font-weight: normal;
+    top: 17rem;
+    left: 19rem;
+    position: absolute;
+    background-color: var(--inti-masalah-color);
+    padding: 0.8rem 0.8rem;
+    border-radius: 0.76rem;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+} 
+.pmasalah{
+    color: var(--pmasalah-color);
+    background-color: var(--pmasalahbox-color);
+    border-radius: 0.76rem;
+    padding: 2rem 2rem ;
+    margin: 0;
+    border: 0.1rem solid #000000;
+    opacity: 1;
+    width: auto;
+;
+}
+
+.sumber-masalah{
+    color: var(--sumber-masalah-color);
+    text-decoration: none;
+    font-style: italic;
+
+}    
+.sumber-masalah:hover{
+    text-decoration: underline;
+}
+@keyframes masalahMasuk {
+    from {
+        opacity: 0;
+        transform: translateX(-1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.masalah-animasi{
+    animation: masalahMasuk 0.5s ease;
+}
+@keyframes showright{
+    from{
+     
+        opacity: 0;
+        translate: -4rem 0rem;
+     
+    }
+    to{
+        opacity: 1;
+        translate: 0rem 0rem;
+    }
+}
+@keyframes showleft{
+    from{
+     
+        opacity: 0;
+        translate: 4rem 0rem;
+     
+    }
+    to{
+        opacity: 1;
+        translate: 0rem 0rem;
+    }
+}
+@keyframes showup{
+    from{
+     
+        opacity: 0;
+        translate: 0rem 4rem;
+     
+    }
+    to{
+        opacity: 1;
+        translate: 0rem 0rem;
+    }
+}
+@keyframes downright{
+    from{
+     
+        opacity: 0;
+        translate: -4rem -2rem;
+     
+    }
+    to{
+        opacity: 1;
+        translate: 0rem 0rem;
+    }
+}
+@keyframes downleft{
+    from{
+     
+        opacity: 0;
+        translate: 4rem -2rem;
+     
+    }
+    to{
+        opacity: 1;
+        translate: 0rem 0rem;
+    }
+}
+/* KENDALA---------------------------------------------------------------------------------- */
+#Kendala{
+    position: relative;
+    top: 69rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.h1-kendala{
+    font-size: 3.0625rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.kartu1-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.kartunya1{
+    width: 20rem;
+    height: 20rem;
+    position: relative;
+    top: 1rem;
+    left: 1rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.front1, .back1{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+}
+
+.front1{
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    transform: rotateY(0deg);
+    color: var(--h3-front1-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+}
+
+.h3-front1{
+    color: var(--h3-front1-color);
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 0;
+    position: relative;
+    left: 4rem;
+}
+
+.p-front1{
+    color: var(--p-front1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.h3-back1{
+    color: var(--h3-back1-color);
+    text-align: center;
+    font-size: 1.8rem;
+    left: -4.3rem;
+}
+
+.p-back1{
+    color: var(--p-back1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.back1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    left: -4.3rem;
+    background-color: rgb(255, 255, 255);
+    transform: rotateY(180deg);
+    border:#07DA6D solid 0.2rem;
+    
+}
+
+.kartu1-container.flipped .kartunya1 {
+    transform: rotateY(180deg);
+    
+}
+
+.kartu1-container {
+    cursor: pointer;
+}
+
+/* batas antar kartu ----------------------------------------------------------------------------------*/
+
+.kartu2-container{
+    perspective: 200rem;
+    width: 0.625rem;
+}
+
+.kartunya2{
+    width: 20rem;
+    height: 20rem;
+    position: relative;
+    top: -19rem;
+    left: 28rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.front2, .back2{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+}
+
+.front2{
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    transform: rotateY(0deg);
+    color: var(--h3-front2-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.h3-front2{
+    color: var(--h3-front1-color);
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.p-front2{
+    color: var(--p-front1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.h3-back2{
+    color: var(--h3-back1-color);
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.p-back2{
+    color: var(--p-back1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.back2{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    background-color: rgb(255, 255, 255);
+    transform: rotateY(180deg);
+    border:#07DA6D solid 0.2rem;
+    left: -4.3rem;
+}
+
+.kartu2-container.flipped .kartunya2 {
+    transform: rotateY(180deg);
+}
+
+.kartu2-container {
+    cursor: pointer;
+}
+
+.kartunya1, .kartunya2, .kartunya3 {
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+/* batas antar kartu ----------------------------------------------------------------------------------*/
+
+.kartu3-container{
+    perspective: 400rem;
+    width: 0.625rem;
+}
+
+.kartunya3{
+    width: 20rem;
+    height: 20rem;
+    position: relative;
+    top: -39rem;
+    left: 54.5rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.front3, .back3{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+}
+
+.front3{
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    transform: rotateY(0deg);
+    color: var(--h3-front1-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 4s;
+}
+
+.h3-front3{
+    color: var(--h3-front1-color);
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.p-front3{
+    color: var(--p-front1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.h3-back3{
+    color: var(--h3-back1-color);
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.p-back3{
+    color: var(--p-back1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.back3{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    background-color: rgb(255, 255, 255);
+    transform: rotateY(180deg);
+    border:#07DA6D solid 0.2rem;
+    left: -4.3rem;
+}
+
+.kartu3-container.flipped .kartunya3 {
+    transform: rotateY(180deg);
+}
+
+.kartu3-container {
+    cursor: pointer;
+}
+
+@keyframes float{
+    0%{
+        transform: translate(0,0);
+    }
+    50%{
+        transform: translate(0,15px);
+    }
+    100%{
+        transform: translate(0,0px);
+    }
+}
+
+/* ALUR KERJA 4 LANGKAH ----------------------------------------------------------------------------------*/
+
+#Alurkerja{
+    position: relative;
+    top: 37rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.h1-alurkerja{
+    font-size: 3.0625rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    
+}
+
+
+.alur1-container,.alur2-container,.alur3-container,.alur4-container {
+    cursor: pointer;
+}
+
+.alurnya1 {
+    width: 15rem;
+    height: 10rem;
+    position: relative;
+    /* top: 0rem;
+    left: 2rem; */
+    opacity: 0;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    animation-delay: 0.2s;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+
+}
+.alur1-container{
+    width: 15rem;
+    height: 10rem;
+    top: 0rem;
+    left: 2rem;
+    position: relative;
+}
+.alurnya2 {
+    width: 15rem;
+    height: 10rem;
+    position: relative;
+    /* top: -10rem;
+    left: 22rem; */
+    opacity: 0;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+
+}
+.alur2-container{
+    width: 15rem;
+    height: 10rem;
+    top: -10rem;
+    left:22rem;
+    position: relative;
+}
+.alurnya3 {
+    width: 15rem;
+    height: 10rem;
+    position: relative;
+    /* top: -20rem;
+    left: 42rem; */
+    opacity: 0;
+    animation: showleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+
+}
+.alur3-container{
+    width: 15rem;
+    height: 10rem;
+    top: -20rem;
+    left: 42rem;
+    position: relative;
+}
+.alurnya4 {
+    width: 15rem;
+    height: 10rem;
+    position: relative;
+    /* top: -30rem;
+    left: 62rem; */
+    opacity: 0;
+    animation: showleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    animation-delay: 0.2s;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+
+}
+.alur4-container{
+    width: 15rem;
+    height: 10rem;
+    top: -30rem;
+    left: 62rem;
+    position: relative;
+}
+.frntalur1,.frntalur2,.frntalur3,.frntalur4 {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 1rem;
+
+    background-color: var(--box-color);
+    border-radius: 0.5rem;
+
+
+    cursor: pointer;
+}
+
+.frntalur1:hover,.frntalur2:hover,.frntalur3:hover,.frntalur4:hover {
+    box-shadow:
+        0rem 0rem 0.5rem 0.4rem #00ccff,
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+}
+
+.alur1-container.active .frntalur1, .alur2-container.active .frntalur2, .alur3-container.active .frntalur3, .alur4-container.active .frntalur4 {
+    box-shadow:
+        0rem 0rem 0.5rem 0.4rem #00ccff,
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+}
+
+
+.h3-frntalur1,.h3-frntalur2,.h3-frntalur3,.h3-frntalur4 {
+    color: var(--p-front1-color);
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0;
+    line-height: 1.3;
+}
+
+
+.intialur {
+    position: relative;
+    top: -26rem;
+    left: 0;
+    margin: 0 auto;
+    width: 60%;
+    padding: 0.8rem;
+    background-color: var(--inti-masalah-color);
+    border-radius: 0.76rem;
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+
+}
+
+#contentalur {
+    color: var(--pmasalah-color);
+    background-color: var(--pmasalahbox-color);
+    border-radius: 0.76rem;
+    padding: 2rem;
+    margin: 0;
+    border: 0.1rem solid black;
+    font-family: sans-serif;
+    font-size: 1.125rem;
+    text-align: left;
+    line-height: 1.6;
+}
+
+@keyframes alurMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alur-animasi {
+    animation: alurMasuk 0.4s ease;
+}
+
+/* SIMULASI---------------------------------------------------------------------------------- */
+#simulasi {
+    display: flex;
+    align-items: center;
+    position: relative;
+    top: 12rem;
+    box-sizing: border-box;
+}
+
+.isisimulasi {
+    text-align: left;
+    position: relative;
+    left: 3rem;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.h1simulasi {
+    font-size: 5rem;
+    font-weight: bold;
+    position: relative;
+    top: -5rem;
+    left: 2rem;
+    color: var(--h1-color);
+}
+
+.psimulasi {
+    font-size: 1.9rem;
+    font-family: sans-serif;
+    position: relative;
+    top: -4rem;
+    left: 2rem;
+    color: var(--pmasalah-color);
+}
+
+.btn-simulasi {
+    display: inline-block;
+    top: -1rem;
+    left: 2rem;
+    position: relative;
+    padding: 0.9rem 1.8rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    background-color: #0E5B8E;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-simulasi:hover {
+    transform: translateY(-3px);
+}
+
+.gambar-simulasi {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    left: 5rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.gambar-simulasi img {
+    width: 200%;
+    max-width: 190rem;
+    object-fit: contain;
+}
+
+/* MANFAAT------------------------------------------------------------------------------------------- */
+#manfaat {
+    position: relative;
+    top: 10rem;
+    height: 35rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    padding-top:2rem ;
+}
+
+.h1manfaat{
+    font-size: 3.0625rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.manfaat1-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.manfaatnya1{
+    width: 15rem;
+    height: 20rem;
+    position: relative;
+    top: 1rem;
+    left: 7rem;
+    transform-style: preserve-3d;
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    color: var(--box-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+}
+
+.h3mnft1{
+    color: var(--manfaat-color);
+    text-align: center;
+    font-size: 1.9rem;
+    margin: 0;
+}
+
+.pmnft1{
+    color: var(--textlight-color);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+/* BATAS MANFAAT 1--------------------------------------------------------------------------------- */
+
+.manfaat2-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.manfaatnya2{
+    width: 15rem;
+    height: 20rem;
+    position: relative;
+    top: -23rem;
+    left: 30rem;
+    transform-style: preserve-3d;
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    color: var(--box-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+    animation-delay: 4s;
+}
+
+.h3mnft2{
+    color: var(--manfaat-color);
+    text-align: center;
+    font-size: 1.9rem;
+    margin: 0;
+    position: relative;
+    left: 3rem;
+}
+
+.pmnft2{
+    color: var(--textlight-color);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+/* BATAS MANFAAT 2--------------------------------------------------------------------------------- */
+.manfaat3-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.manfaatnya3{
+    width: 15rem;
+    height: 20rem;
+    position: relative;
+    top: -47rem;
+    left: 53rem;
+    transform-style: preserve-3d;
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    color: var(--box-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.h3mnft3{
+    color: var(--manfaat-color);
+    text-align: center;
+    font-size: 1.9rem;
+    margin: 0;
+}
+
+.pmnft3{
+    color: var(--textlight-color);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+
+body
+{
+    transition: background-color 1s ease, color 1s ease, border-color 1s ease;
+}
+
+/* WORKSHOP--------------------------------------------------------------------------------- */
+
+#workshop{
+    position: relative;
+    top: 10rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding-top: 3rem;
+    min-height: 65rem;
+    margin-bottom: 3rem;
+}
+
+.h1w{
+    color: var(--hmasalah-color);
+    position: absolute;
+    top: 3rem;
+    left:5rem;
+    font-size: 2.6rem;
+    font-family: sans-serif;
+    text-align: left;
+    width: 100%;
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+.pw{
+    color: var(--hmasalah-color);
+    position: absolute;
+    top: 9rem;
+    left:5rem;
+    font-size: 1.5rem;
+    font-family: sans-serif;
+    text-align: left;
+    width: 100%;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+.buttonw{
+    color:#FAF8F2;
+    background-color: #0083C5;
+    border-radius: 0.5rem;
+    padding: 2rem 3rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 11rem;
+    right: 5rem;
+    border: 0.2rem solid #0083C5;
+    cursor: pointer;
+    font-size: 2rem;
+    animation: showleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    
+}
+.buttonw:hover{
+    color:#000000;
+    background-color: #ffffff;
+    padding: 2.1rem 3.1rem;
+    font-size: 2rem;
+    top: 10.7rem;
+    right: 4.7rem;
+    border: 0.2rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+
+
+
+.footer {
+    position: relative;
+    width: 100%;
+    min-height: 25rem;
+    background-color: #202D4E;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 2rem 1.5rem;
+    box-sizing: border-box;
+    color: white;
+    font-family: sans-serif;
+    
+}
+.footer-link{
+    position: relative;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: top;
+    align-self: center;
+    padding: 3rem 2rem 1.5rem;
+    box-sizing: border-box;
+    color: white;
+    font-family: sans-serif;
+    gap: 10rem;
+    
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-logo img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+}
+
+.footer-logo h2 {
+    font-size: 1.7rem;
+}
+
+.footer-menu,
+.footer-acara,
+.footer-kontak {
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.footer-copyright{
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem;
+}
+.footer h3{
+    margin-bottom: 0.2rem;
+    font-size: 1.3rem;
+}
+
+.footer a{
+    color: white;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #20C997;
+    transform: translateY(-2px);
+    text-decoration: underline;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.poster{
+    width: 35rem;
+    height: 35rem;
+    object-fit: contain;
+    position: absolute;
+    left: 26rem;
+    top: 23rem;
+  
+}
+
+/* for hand phone--------------------------------------------------------------------------------- */
+
+@media(max-width:800px){
+    .navbar-right{
+        display: none;
+    }
+    .show{
+        display: inline-flex;
+    }
+ 
+    .gmbrmain{
+        display: none;
+    }
+   
+.navbar{
+    width: 100%;
+}
+.navbar-left li{
+    color: var(--navbar-color);
+}
+.navbar-left li a{
+    color: var(--navbar-left-li-color);
+    font-family:"DM sans",sans-serif;
+    font-size: 2rem;
+    text-decoration: none;
+    position: absolute;
+    left: 3rem
+    
+}
+.navbar-left li img{
+    height: auto;
+    width: 6%;
+    position: absolute;
+    left: 1rem;
+    object-fit: cover;
+}
+h1{
+    color: var(--h1-color);
+    font-size: 4rem;
+    position: absolute;
+    left: 3rem;
+    top: 2rem;
+    
+}
+
+.content p{
+    color: var(--p-color);
+    position: absolute;
+    left: 3rem;
+    top: 23rem;
+    font-size: 1rem;
+   
+}
+.b1 button{
+    color:#FAF8F2;
+    background-color: #0083C5;
+    border-radius: 0.5rem;
+    padding: 0.4rem 1.4rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 30rem;
+    left: 3rem;
+    border: 0.2rem solid #0083C5;
+    cursor: pointer;
+    font-size: 0.6rem;
+}
+
+.b1 button:hover{
+    color:#000000;
+    background-color: #ffffff;
+    padding: 0.4rem 1.4rem;
+    top: 30rem;
+    left: 3rem;
+   
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+    .b2 button{
+        color:#FAF8F2;
+        background-color: #0083C5;
+        border-radius: 0.5rem;
+        padding: 0.4rem 1.4rem;
+        overflow: hidden;
+        border: none;
+        position: absolute;
+        top: 30rem;
+        left: 13rem;
+        border: 0.2rem solid #0083C5;
+        cursor: pointer;
+        font-size: 0.6rem;
+    }
+
+    .b2 button:hover{
+        color:#000000;
+        background-color: #ffffff;
+        padding: 0.4rem 1.4rem;
+        top: 25.7rem;
+        left: 15.7rem;
+        border: 0.2rem solid #000000;
+        transition: 0.5s;
+        cursor: pointer;
+    }
+    .background{
+        display: none;
+    }
+    .gmbrmain{
+        display: none;
+    }
+    /* masalah-------------- */
+#masalah{
+    position: absolute;
+    top: 30rem;
+    align-self: center;
+    color: antiquewhite;
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.hmasalah{
+    font-size: 1.5rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+.h2masalah{
+    font-size: 0.8rem;
+    text-align: center;
+    font-family: sans-serif;
+    font-weight: normal;
+    margin-top: 0rem;
+    color: var(--h2masalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.btn1_masalah{
+    color:#0E5B8E;
+    background-color: #D3FCFF;
+    border-radius: 0.5rem;
+    padding: 0.8rem 2rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 10rem;
+    left: 5rem;
+    border: 0.1rem solid #000000;
+    cursor: pointer;
+    animation: downright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.btn1_masalah:hover{
+    color:#D3FCFF;
+    background-color: #0E5B8E;
+    padding: 0.8rem 2rem;
+    top: 10rem;
+    left: 5rem;
+    border: 0.1rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+
+}
+.btn2_masalah{
+    color:#0E5B8E;
+    background-color: #D3FCFF;
+    border-radius: 0.5rem;
+    padding: 0.8rem 1.3rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 14rem;
+    left: 5rem;
+    border: 0.1rem solid #000000;
+    cursor: pointer;
+    animation: downleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.btn2_masalah:hover{
+    color:#D3FCFF;
+    background-color: #0E5B8E;
+    padding: 0.8rem 1.3rem;
+    top: 14rem;
+    left: 5rem;
+    border: 0.1rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.inti-masalah{
+    font-size: 0.8rem;
+    text-align: left;
+    font-family: sans-serif;
+    font-weight: normal;
+    top: 19rem;
+    left: 3rem;
+    margin-right:3rem ;
+    position: absolute;
+    background-color: var(--inti-masalah-color);
+    padding: 0.8rem 0.8rem;
+    border-radius: 0.76rem;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+} 
+.pmasalah{
+    color: var(--pmasalah-color);
+    background-color: var(--pmasalahbox-color);
+    border-radius: 0.76rem;
+    padding: 1rem 1rem ;
+    margin: 0;
+    border: 0.1rem solid #000000;
+    opacity: 1;
+    width: auto;
+}
+/* kartu */
+#Kendala{
+    position: relative;
+    top: 69rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.h1-kendala{
+    font-size: 1.5rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    margin: 3rem;
+}
+
+.kartu1-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.kartunya1{
+    width: 12rem;
+    height: 12rem;
+    position: relative;
+    top: 1rem;
+    left: 3rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    
+}
+
+.front1, .back1{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+}
+
+.front1{
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    transform: rotateY(0deg);
+    color: var(--h3-front1-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+}
+
+.h3-front1{
+    color: var(--h3-front1-color);
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0;
+    position: relative;
+    left: 2rem;
+}
+
+.p-front1{
+    color: var(--p-front1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.h3-back1{
+    color: var(--h3-back1-color);
+    text-align: center;
+    font-size: 1.8rem;
+    left: -2rem;
+}
+
+.p-back1{
+    color: var(--p-back1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.back1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    left: -4.3rem;
+    background-color: rgb(255, 255, 255);
+    transform: rotateY(180deg);
+    border:#07DA6D solid 0.2rem;
+    
+}
+
+.kartu1-container.flipped .kartunya1 {
+    transform: rotateY(180deg);
+    
+}
+
+.kartu1-container {
+    cursor: pointer;
+}
+
+/* batas antar kartu ----------------------------------------------------------------------------------*/
+
+.kartu2-container{
+    perspective: 200rem;
+    width: 0.625rem;
+}
+
+.kartunya2{
+    width: 12rem;
+    height: 12rem;
+    position: relative;
+    top: 8rem;
+    left: 3rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.front2, .back2{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+}
+
+.front2{
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    transform: rotateY(0deg);
+    color: var(--h3-front2-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.h3-front2{
+    color: var(--h3-front1-color);
+    text-align: center;
+    font-size: 1.5rem;
+   
+    margin: 0;
+}
+
+.p-front2{
+    color: var(--p-front1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.h3-back2{
+    color: var(--h3-back1-color);
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.p-back2{
+    color: var(--p-back1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.back2{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    background-color: rgb(255, 255, 255);
+    transform: rotateY(180deg);
+    border:#07DA6D solid 0.2rem;
+    left: -4.3rem;
+}
+
+.kartu2-container.flipped .kartunya2 {
+    transform: rotateY(180deg);
+}
+
+.kartu2-container {
+    cursor: pointer;
+}
+
+.kartunya1, .kartunya2, .kartunya3 {
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+/* batas antar kartu ----------------------------------------------------------------------------------*/
+
+.kartu3-container{
+    perspective: 400rem;
+    width: 10px;
+}
+
+.kartunya3{
+    width: 12rem;
+    height: 12rem;
+    position: relative;
+    top: 15rem;
+    left: 3rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.front3, .back3{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+}
+
+.front3{
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    transform: rotateY(0deg);
+    color: var(--h3-front1-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 4s;
+}
+
+.h3-front3{
+    color: var(--h3-front1-color);
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.p-front3{
+    color: var(--p-front1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.h3-back3{
+    color: var(--h3-back1-color);
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.p-back3{
+    color: var(--p-back1-color);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.back3{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    background-color: rgb(255, 255, 255);
+    transform: rotateY(180deg);
+    border:#07DA6D solid 0.2rem;
+    left: -4.3rem;
+}
+
+.kartu3-container.flipped .kartunya3 {
+    transform: rotateY(180deg);
+}
+
+.kartu3-container {
+    cursor: pointer;
+}
+/* Alur kerja */
+#Alurkerja{
+    position: relative;
+    top: 90rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.h1-alurkerja{
+    font-size: 1.5rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    
+}
+
+
+.alur1-container,.alur2-container,.alur3-container,.alur4-container {
+    cursor: pointer;
+}
+
+.alurnya1 {
+    width: 6rem;
+    height: 6rem;
+    position: relative;
+    /* top: 0rem;
+    left: 2rem; */
+    opacity: 0;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    animation-delay: 0.2s;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        0.5rem 1rem 0.4rem 0.3rem rgba(1, 27, 70, 0.651);
+
+}
+.alur1-container{
+    width: 6rem;
+    height: 6rem;
+    top: 0rem;
+    left: 2rem;
+    position: relative;
+}
+.alurnya2 {
+    width: 6rem;
+    height: 6rem;
+    position: relative;
+    /* top: -10rem;
+    left: 22rem; */
+    opacity: 0;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        0.5rem 1rem 0.4rem 0.3rem rgba(1, 27, 70, 0.651);
+
+}
+.alur2-container{
+    width: 6rem;
+    height: 6rem;
+    top: -6rem;
+    left: 15em;
+    position: relative;
+}
+.alurnya3 {
+    width: 6rem;
+    height: 6rem;
+    position: relative;
+    /* top: -20rem;
+    left: 42rem; */
+    opacity: 0;
+    animation: showleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        0.5rem 1rem 0.4rem 0.3rem rgba(1, 27, 70, 0.651);
+
+}
+.alur3-container{
+    width: 6rem;
+    height: 6rem;
+    top: 0rem;
+    left: 2rem;
+    position: relative;
+}
+.alurnya4 {
+    width: 6rem;
+    height: 6rem;
+    position: relative;
+    /* top: -30rem;
+    left: 62rem; */
+    opacity: 0;
+    animation: showleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    animation-delay: 0.2s;
+    box-shadow:
+        0rem 0rem 0.2rem 0.2rem rgb(255, 255, 255),
+        0.5rem 1rem 0.4rem 0.3rem rgba(1, 27, 70, 0.651);
+
+}
+.alur4-container{
+    width: 6rem;
+    height: 6rem;
+    top: -6rem;
+    left: 15rem;
+    position: relative;
+}
+.frntalur1,.frntalur2,.frntalur3,.frntalur4 {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 0.2rem;
+
+    background-color: var(--box-color);
+    border-radius: 0.5rem;
+
+
+    cursor: pointer;
+}
+
+.frntalur1:hover,.frntalur2:hover,.frntalur3:hover,.frntalur4:hover {
+    box-shadow:
+        0rem 0rem 0.5rem 0.4rem #00ccff,
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+}
+
+.alur1-container.active .frntalur1, .alur2-container.active .frntalur2, .alur3-container.active .frntalur3, .alur4-container.active .frntalur4 {
+    box-shadow:
+        0rem 0rem 0.5rem 0.4rem #00ccff,
+        1.6rem 2rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651);
+}
+
+
+.h3-frntalur1,.h3-frntalur2,.h3-frntalur3,.h3-frntalur4 {
+    color: var(--p-front1-color);
+    text-align: center;
+    font-size: 0.8rem;
+    margin: 0;
+    line-height: 1.3;
+}
+
+
+.intialur {
+    position: relative;
+    top: 0rem;
+    left: 0rem;
+    margin: 0 auto;
+    width: 60%;
+    padding: 0.8rem;
+    background-color: var(--inti-masalah-color);
+    border-radius: 0.76rem;
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+
+}
+
+#contentalur {
+    color: var(--pmasalah-color);
+    background-color: var(--pmasalahbox-color);
+    border-radius: 0.76rem;
+    padding: 0.8rem;
+    margin: 0;
+    border: 0.1rem solid black;
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    text-align: left;
+    line-height: 1.6;
+}
+/* slimulasi */
+#simulasi {
+    display: flex;
+    align-items: center;
+    position: relative;
+    top: 90rem;
+    box-sizing: border-box;
+}
+
+.isisimulasi {
+    text-align: left;
+    position: relative;
+    left: 3rem;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.h1simulasi {
+    font-size: 1.5rem;
+    font-weight: bold;
+    position: relative;
+    top: 0rem;
+    left: 0rem;
+    color: var(--h1-color);
+}
+
+.psimulasi {
+    font-size: 0.8rem;
+    font-family: sans-serif;
+    position: relative;
+    top: 0rem;
+    left: 0rem;
+    color: var(--pmasalah-color);
+}
+
+.btn-simulasi {
+    display: inline-block;
+    top: 0rem;
+    left: 2rem;
+    position: relative;
+    padding: 0.9rem 1.8rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    background-color: #0E5B8E;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-simulasi:hover {
+    transform: translateY(-3px);
+}
+
+.gambar-simulasi {
+   display: none;
+}
+
+.gambar-simulasi img {
+    width: 200%;
+    max-width: 190rem;
+    object-fit: contain;
+}
+
+#manfaat {
+    position: relative;
+    top: 90rem;
+    height: 35rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    padding-top:2rem ;
+}
+
+.h1manfaat{
+    font-size: 1.5rem;
+    text-align: center;
+    font-family: 'Idiqlat';
+    font-weight: bold;
+    color: var(--hmasalah-color);
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+
+.manfaat1-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.manfaatnya1{
+    width: 12rem;
+    height: 5rem;
+    position: relative;
+    top: 1rem;
+    left: 3.5rem;
+    transform-style: preserve-3d;
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    color: var(--box-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1rem 1.5rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+}
+
+.h3mnft1{
+    color: var(--manfaat-color);
+    text-align: center;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.pmnft1{
+    color: var(--textlight-color);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* BATAS MANFAAT 1--------------------------------------------------------------------------------- */
+
+.manfaat2-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.manfaatnya2{
+    width: 12rem;
+    height: 5rem;
+    position: relative;
+    top: 3rem;
+    left: 3.5rem;
+    transform-style: preserve-3d;
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    color: var(--box-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1rem 1.5rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+}
+
+.h3mnft2{
+    color: var(--manfaat-color);
+    text-align: center;
+    font-size: 1rem;
+    margin: 0;
+    position: relative;
+    left: 0rem;
+}
+
+.pmnft2{
+    color: var(--textlight-color);
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+/* BATAS MANFAAT 2--------------------------------------------------------------------------------- */
+.manfaat3-container{
+    perspective: 62.5rem;
+    width: 10px;
+}
+
+.manfaatnya3{
+    width: 12rem;
+    height: 5rem;
+    position: relative;
+    top: 5rem;
+    left: 3.5rem;
+    transform-style: preserve-3d;
+    background-color:var(--box-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2rem;
+    color: var(--box-color);
+    gap: 0.8rem;
+    box-shadow: 0rem 0rem 0.2rem 0.2rem rgb(0, 204, 255), 1rem 1.5rem 0.4rem 0.4rem rgba(1, 27, 70, 0.651) ;; 
+    animation: float 10s ease-in-out infinite;
+}
+
+.h3mnft3{
+    color: var(--manfaat-color);
+    text-align: center;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.pmnft3{
+    color: var(--textlight-color);
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+#workshop{
+    position: relative;
+    top: 90rem;
+    align-self: center;
+    color: rgb(0, 0, 0);
+    width: 100%;
+    padding-top: 3rem;
+    min-height: 65rem;
+    margin-bottom: 3rem;
+}
+
+.h1w{
+    color: var(--hmasalah-color);
+    position: absolute;
+    top: 3rem;
+    left:0rem;
+    font-size: 1.5rem;
+    font-family: sans-serif;
+    text-align: center;
+    width: 100%;
+    animation: movedown 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+.pw{
+    color: var(--hmasalah-color);
+    position: absolute;
+    top: 9rem;
+    left:0rem;
+    font-size:0.8rem;
+    font-family: sans-serif;
+    text-align: center;
+    width: 100%;
+    animation: showright 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+}
+.buttonw{
+    color:#FAF8F2;
+    background-color: #0083C5;
+    border-radius: 0.5rem;
+    padding: 1rem 1rem;
+    overflow: hidden;
+    border: none;
+    position: absolute;
+    top: 16rem;
+    left: 5rem;
+    border: 0.2rem solid #0083C5;
+    cursor: pointer;
+    font-size: 1rem;
+    animation: showleft 0.5s linear forwards;
+    animation-timeline:view(90% 0%) ;
+    
+}
+.buttonw:hover{
+    color:#000000;
+    background-color: #ffffff;
+    padding: 1rem 1rem;
+    font-size: 1rem;
+    top: 16rem;
+    left: 5rem;
+    border: 0.2rem solid #000000;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.footer {
+    position: relative;
+    width: 100%;
+    min-height: 25rem;
+    background-color: #202D4E;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 2rem 1.5rem;
+    box-sizing: border-box;
+    color: white;
+    font-family: sans-serif;
+    top: 70rem;
+    
+}
+.footer-link{
+    position: relative;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    align-self: center;
+    padding: 3rem 2rem 1.5rem;
+    box-sizing: border-box;
+    color: white;
+    font-family: sans-serif;
+    gap: 5rem;
+    
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-logo img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+}
+
+.footer-logo h2 {
+    font-size: 1.7rem;
+}
+
+.footer-menu,
+.footer-acara,
+.footer-kontak {
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.footer-copyright{
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem;
+}
+.footer h3{
+    margin-bottom: 0.2rem;
+    font-size: 1.3rem;
+}
+
+.footer a{
+    color: white;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #20C997;
+    transform: translateY(-2px);
+    text-decoration: underline;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.poster{
+    width: 20rem;
+    height: 35rem;
+    object-fit: contain;
+    position: absolute;
+    left: 2rem;
+    top: 18rem;
+  
+}
+}
